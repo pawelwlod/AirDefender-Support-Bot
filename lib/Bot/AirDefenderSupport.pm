@@ -58,29 +58,36 @@ has client_id           => ( is => 'lazy', builder => sub { shift->config->{'dis
 has webhook_name        => ( is => 'lazy', builder => sub { shift->config->{'discord'}{'webhook_name'} } );
 has webhook_avatar      => ( is => 'lazy', builder => sub { shift->config->{'discord'}{'webhook_avatar'} } );
 
-has discord             => ( is => 'lazy', builder => sub {
-                            my $self = shift;
-                            Mojo::Discord->new(
-                                'token'     => $self->config->{'discord'}{'token'},
-                                'name'      => $self->config->{'discord'}{'name'},
-                                'url'       => $self->config->{'discord'}{'redirect_url'},
-                                'version'   => '1.0',
-                                'reconnect' => $self->config->{'discord'}{'auto_reconnect'},
-                                'loglevel'  => $self->config->{'discord'}{'log_level'},
-                                'logdir'    => $self->config->{'discord'}{'log_dir'},
-                            )});
+has discord             => ( 
+    is      => 'lazy', 
+    builder => sub {
+        my $self = shift;
+        Mojo::Discord->new(
+            'token'     => $self->config->{'discord'}{'token'},
+            'name'      => $self->config->{'discord'}{'name'},
+            'url'       => $self->config->{'discord'}{'redirect_url'},
+            'version'   => '1.0',
+            'reconnect' => $self->config->{'discord'}{'auto_reconnect'},
+            'loglevel'  => $self->config->{'discord'}{'log_level'},
+            'logdir'    => $self->config->{'discord'}{'log_dir'},
+        )
+    }
+);
 
 # Logging
 has loglevel            => ( is => 'lazy', builder => sub { shift->config->{'discord'}{'log_level'} } );
 has logdir              => ( is => 'lazy', builder => sub { shift->config->{'discord'}{'log_dir'} } );
 has logfile             => ( is => 'ro', default => 'support-bot.log' );
-has log                 => ( is => 'lazy', builder => sub { 
-                            my $self = shift; 
-                                Mojo::Log->new( 
-                                    'path' => $self->logdir . '/' . $self->logfile, 
-                                    'level' => $self->loglevel
-                                );
-                            });
+has log                 => ( 
+    is      => 'lazy', 
+    builder => sub { 
+        my $self = shift; 
+            Mojo::Log->new( 
+                'path'  => $self->logdir . '/' . $self->logfile, 
+                'level' => $self->loglevel
+            );
+    }
+);
 
 # Connect to discord and start running.
 sub start
@@ -306,14 +313,14 @@ sub add_command
     my ($self, $command) = @_;
 
     my $name = $command->name;
-    $self->{'commands'}->{$name}{'name'} = ucfirst $name;
-    $self->{'commands'}->{$name}{'access'} = $command->access;
-    $self->{'commands'}->{$name}{'usage'} = $command->usage;
-    $self->{'commands'}->{$name}{'info'} = $command->{'info'};
+    $self->{'commands'}->{$name}{'name'}        = ucfirst $name;
+    $self->{'commands'}->{$name}{'access'}      = $command->access;
+    $self->{'commands'}->{$name}{'usage'}       = $command->usage;
+    $self->{'commands'}->{$name}{'info'}        = $command->{'info'};
     $self->{'commands'}->{$name}{'description'} = $command->description;
-    $self->{'commands'}->{$name}{'pattern'} = $command->pattern;
-    $self->{'commands'}->{$name}{'function'} = $command->function;
-    $self->{'commands'}->{$name}{'object'} = $command;
+    $self->{'commands'}->{$name}{'pattern'}     = $command->pattern;
+    $self->{'commands'}->{$name}{'function'}    = $command->function;
+    $self->{'commands'}->{$name}{'object'}      = $command;
 
     $self->{'patterns'}->{$command->pattern} = $name;
 
