@@ -87,7 +87,7 @@ sub start
 {
     my $self = shift;
 
-    # This is a bit of a hack - I'm not exactly proud of it
+    # FIXME This is a bit of a hack - I'm not exactly proud of it
     # Something to revisit in the future, I'm sure.
     # The idea is, in order for the event handler to have access to THIS module's $self,
     # it needs to be enclosed by a sub that has access to $self already.
@@ -105,10 +105,10 @@ sub start
     $self->discord_on_message_update();
     $self->discord_on_presence_update();
     $self->discord_on_webhooks_update();
-    #$self->discord_on_message_reaction_add();
-    #$self->discord_on_message_reaction_remove();
+    # TODO $self->discord_on_message_reaction_add();
+    # TODO $self->discord_on_message_reaction_remove();
 
-    $self->log->info('[AirDefenderSupport.pm] [BUILD] New session beginning ' .  localtime(time));
+    $self->log->info('['.__PACKAGE__.']' . ' [BUILD] New session beginning ' .  localtime(time));
     $self->discord->init();
     
     # Start the IOLoop unless it is already running. 
@@ -182,12 +182,12 @@ sub discord_on_guild_delete
 # Might do something with these?
 # The tracking of information is done by the Mojo::Discord library now,
 # so we only need these if we're going to have the bot actually do something when they happen.
-sub discord_on_guild_update{}
-sub discord_on_channel_create{}
-sub discord_on_channel_update{}
-sub discord_on_channel_delete{}
-sub discord_on_webhooks_update{}
-sub discord_on_typing_start{}
+sub discord_on_guild_update{}       # TODO
+sub discord_on_channel_create{}     # TODO
+sub discord_on_channel_update{}     # TODO
+sub discord_on_channel_delete{}     # TODO
+sub discord_on_webhooks_update{}    # TODO
+sub discord_on_typing_start{}       # TODO
 
 sub discord_on_message_create
 {
@@ -212,7 +212,7 @@ sub discord_on_message_create
         # Look for messages starting with a mention or a trigger, but not coming from a bot.
         if ( !(exists $author->{'bot'} and $author->{'bot'}) and $msg =~ /^(\<\@\!?$discord_id\>|\Q$trigger\E)/i )
         {
-            $msg =~ s/^((\<\@\!?$discord_id\>.? ?)|(\Q$trigger\E))//i;   # Remove the username. Can I do this as part of the if statement?
+            $msg =~ s/^((\<\@\!?$discord_id\>.? ?)|(\Q$trigger\E))//i;   # FIXME Remove the username. Can I do this as part of the if statement?
 
             if ( defined $msg )
             {
@@ -248,7 +248,7 @@ sub discord_on_message_update
 {
     my $self = shift;
 
-    # Might be worth checking how old the message is, and if it's recent enough re-process it for commands?
+    # TODO Might be worth checking how old the message is, and if it's recent enough re-process it for commands?
     # Would let people fix typos without having to send a new message to trigger the bot.
     # Have to track replied message IDs in that case so we don't reply twice.
     $self->discord->gw->on('MESSAGE_UPDATE' => sub
@@ -260,7 +260,7 @@ sub discord_on_message_update
     });
 }
 
-sub discord_on_presence_update
+sub discord_on_presence_update # TODO
 {
     my $self = shift;
 }
@@ -268,7 +268,7 @@ sub discord_on_presence_update
 sub _add_me
 {
     my ($self, $user) = @_;
-    $self->log->info('[Goose.pm] [_add_me] My Discord ID: ' . $user->{'id'});
+    $self->log->info('['.__PACKAGE__.']' . ' [_add_me] My Discord ID: ' . $user->{'id'});
     $self->_set_user_id($user->{'id'});
 }
 
@@ -317,7 +317,7 @@ sub add_command
 
     $self->{'patterns'}->{$command->pattern} = $name;
 
-    $self->log->debug('[AirDefenderSupport.pm] [add_moo_command] Registered new command: "' . $name . '" identified by "' . $command->pattern . '"');
+    $self->log->debug('['.__PACKAGE__.']' . ' [add_moo_command] Registered new command: "' . $name . '" identified by "' . $command->pattern . '"');
 }
 
 # This sub calls any of the registered commands and passes along the args
