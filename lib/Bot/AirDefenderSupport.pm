@@ -149,13 +149,6 @@ sub _reset_session
     $self->session->{'last_connected'} = time;    
 }
 
-sub uptime
-{
-    my $self = shift;
-
-    return duration(time - $self->session->{'last_connected'});
-}
-
 sub _set_status
 {
     my $self = shift;
