@@ -7,7 +7,7 @@ WorkingDirectory=/path/to/DISCORD_BOT
 User=YOUR_USERNAME
 Group=users
 Type=simple
-ExecStart=/usr/local/bin/perl /path/to/DISCORD_BOT/BOT.pl /path/to/DISCORD_BOT/config.ini
+ExecStart=/usr/bin/perl /path/to/DISCORD_BOT/BOT.pl /path/to/DISCORD_BOT/config.ini
 RestartSec=15
 Restart=always
 Environment="PERL5LIB=/home/USERNAME/perl5/lib/perl5"
