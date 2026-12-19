@@ -14,6 +14,7 @@ use Bot::AirDefenderSupport;
 # use Command::Help; (TEMPLATE)
 use Command::Template;
 use Command::Uptime;
+use Command::Help;
 
 my $config_file = $ARGV[0] // 'config.ini';
 my $config      = Config::Tiny->read($config_file, 'utf8');
@@ -26,5 +27,6 @@ my $bot = Bot::AirDefenderSupport->new(
 # $bot->add_command( Command::Help->new('bot' => $bot) ); (TEMPLATE)
 $bot->add_command( Command::Template->new(bot => $bot) );
 $bot->add_command( Command::Uptime->new(bot => $bot) );
+$bot->add_command( Command::Help->new(bot => $bot) );
 
 $bot->start();
