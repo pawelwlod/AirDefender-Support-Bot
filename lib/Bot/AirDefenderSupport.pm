@@ -7,7 +7,6 @@ use strictures 2;
 use Data::Dumper;
 use Mojo::Discord;
 use Mojo::IOLoop;
-use Time::Duration;
 
 use namespace::clean;
 

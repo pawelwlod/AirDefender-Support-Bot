@@ -15,7 +15,7 @@ has log                 => ( is => 'lazy', builder => sub { shift->bot->log } );
 
 has name                => ( is => 'ro', default => 'Uptime' );
 has access              => ( is => 'ro', default => 0 ); # 0 = Public, 1 = Bot-Owner Only
-has description         => ( is => 'ro', default => 'Display time elapsed since last reconnect' );
+has description         => ( is => 'ro', default => 'Discord Bot Uptime Command' );
 has pattern             => ( is => 'ro', default => '^up(time)? ?' );
 has function            => ( is => 'ro', default => sub { \&cmd_uptime } );
 has usage               => ( is => 'ro', default => <<EOF
