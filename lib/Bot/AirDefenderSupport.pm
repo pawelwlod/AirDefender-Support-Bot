@@ -63,13 +63,14 @@ has discord             => (
     builder => sub {
         my $self = shift;
         Mojo::Discord->new(
-            'token'     => $self->config->{'discord'}{'token'},
-            'name'      => $self->config->{'discord'}{'name'},
-            'url'       => $self->config->{'discord'}{'redirect_url'},
-            'version'   => '1.0',
-            'reconnect' => $self->config->{'discord'}{'auto_reconnect'},
-            'loglevel'  => $self->config->{'discord'}{'log_level'},
-            'logdir'    => $self->config->{'discord'}{'log_dir'},
+            token              => $self->config->{'discord'}{'token'},
+            name               => $self->config->{'discord'}{'name'},
+            url                => $self->config->{'discord'}{'redirect_url'},
+            max_websocket_size => $self->config->{'discord'}{'max_websocket_size'}
+            version            => '1.0',
+            reconnect          => $self->config->{'discord'}{'auto_reconnect'},
+            loglevel           => $self->config->{'discord'}{'log_level'},
+            logdir             => $self->config->{'discord'}{'log_dir'},
         )
     }
 );
