@@ -152,10 +152,10 @@ sub _reset_session
 sub _set_status
 {
     my $self = shift;
-   
+
     my $status = {
-       'name' => $self->session->{'num_guilds'} . ' servers',
-       'type' => 3 # "Watching"
+        'name' => $self->session->{'num_guilds'} . ' servers',
+        'type' => 3 # "Watching"
     };
     my $discord = $self->discord->status_update($status);
 }
